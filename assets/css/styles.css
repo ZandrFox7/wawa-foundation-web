@@ -2267,3 +2267,17 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .hero__art{width:min(330px,100%)}
   .hero h1{font-size:clamp(36px,3.9vw,50px)}
 }
+/* v50: hero intermedio entre v48 y v49 */
+@media (min-width:961px){
+  .hero{padding:56px 0 214px}
+  .hero__grid{gap:56px;grid-template-columns:minmax(0,380px) minmax(0,1fr)}
+  .hero__art{width:min(380px,100%)}
+  .hero h1{font-size:clamp(39px,4.3vw,57px)}
+  .hero p{font-size:18.5px}
+  .scroll-hint{bottom:116px}
+}
+@media (min-width:961px) and (max-height:820px){
+  .hero{padding:34px 0 180px}
+  .hero__art{width:min(320px,100%)}
+  .hero h1{font-size:clamp(36px,3.8vw,49px)}
+}
