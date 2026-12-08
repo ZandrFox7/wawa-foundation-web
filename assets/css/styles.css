@@ -2281,3 +2281,13 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .hero__art{width:min(320px,100%)}
   .hero h1{font-size:clamp(36px,3.8vw,49px)}
 }
+/* v51: tratamiento único de fotos en franjas parallax (contraste AA siempre) */
+.mid-px__bg,.parallax__bg,.about-quote__bg{filter:grayscale(.35) brightness(.78) contrast(1.05)}
+.mid-px::before{background:linear-gradient(90deg,rgba(43,21,48,.93) 0%,rgba(43,21,48,.8) 48%,rgba(43,21,48,.42) 100%)!important}
+.parallax::before{background:linear-gradient(180deg,rgba(43,21,48,.72) 0%,rgba(43,21,48,.84) 100%)!important}
+.about-quote::before{background:radial-gradient(ellipse at center,rgba(43,21,48,.88) 0%,rgba(43,21,48,.72) 100%)!important}
+.mid-px__q,.parallax h2,.parallax p,.about-quote blockquote,.about-quote p{text-shadow:0 2px 18px rgba(20,8,20,.45)}
+.px-band__bg{filter:grayscale(.35) brightness(.78) contrast(1.05);background-position:center 50%!important}
+.px-band::before{background:linear-gradient(90deg,rgba(43,21,48,.93) 0%,rgba(43,21,48,.8) 48%,rgba(43,21,48,.42) 100%)!important}
+.px-band h2,.px-band__tag{text-shadow:0 2px 18px rgba(20,8,20,.45)}
+@media (max-width:900px){.px-band::before,.mid-px::before{background:rgba(43,21,48,.84)!important}}
