@@ -2075,3 +2075,5 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .stat b{font-size:23px!important;color:var(--ciruela)!important}
 .stat:hover{background:#FFFCF5!important}
 .stat:hover .stat__ico{transform:translateY(-3px)!important}
+.stats>.container{max-width:min(1380px,calc(100% - 48px))!important;width:100%}
+.stats>.container{max-width:min(1260px,calc(100% - 150px))!important}@media (max-width:900px){.stats>.container{max-width:calc(100% - 32px)!important}}
