@@ -2128,3 +2128,57 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .mid-px__cta{margin-top:18px;justify-self:start}
   .about-quote{padding:52px 0!important}
 }
+
+/* v45 · Momentos Wawa (Inicio) */
+.hp-mom{padding:80px 0!important}
+.hp-mom .head{align-items:end;margin-bottom:32px}
+.mo__aside{gap:16px!important}
+.momentos{gap:14px!important}
+.mo__item{border-radius:20px!important;--cc:var(--amarillo);--ct:var(--ciruela)}
+.mo__item[data-cat="clases"]{--cc:var(--naranja);--ct:#fff}
+.mo__item[data-cat="violin"]{--cc:var(--magenta);--ct:#fff}
+.mo__item::after{background:linear-gradient(180deg,rgba(43,21,48,0) 45%,rgba(43,21,48,.8))!important}
+.mo__item--big::after{opacity:1!important}
+.mo__item--big .mo__cap{opacity:1!important;transform:none!important;font-size:24px!important;left:26px!important;bottom:24px!important}
+.mo__cap small{display:inline-block!important;background:var(--cc);color:var(--ct)!important;padding:4px 10px;border-radius:999px;font-size:10.5px!important;margin-bottom:8px!important}
+.mo__zoom{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--ciruela);display:grid;place-items:center;opacity:0;transform:scale(.7) rotate(-45deg);transition:opacity .6s,transform .7s cubic-bezier(.34,1.56,.64,1)}
+.mo__item:hover .mo__zoom{opacity:1;transform:none}
+.mo__more{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(43,21,48,.62);color:#fff;font-weight:800;font-size:13px;letter-spacing:1px;text-transform:uppercase;transition:background .6s}
+.mo__more b{font-family:'Baloo 2',sans-serif;font-size:38px;line-height:1;letter-spacing:0;color:var(--amarillo)}
+.mo__item:hover .mo__more{background:rgba(230,35,110,.75)}
+.mo__item:has(.mo__more) .mo__cap,.mo__item:has(.mo__more) .mo__zoom{display:none}
+@media (max-width:640px){.mo__item{border-radius:14px!important}.mo__item--big .mo__cap{font-size:18px!important;left:16px!important;bottom:14px!important}.mo__zoom{display:none}.hp-mom{padding:56px 0!important}}
+
+/* v45 · Visor de fotos */
+.lightbox{background:rgba(24,10,26,.94)!important;backdrop-filter:blur(8px);display:flex;flex-direction:column}
+.lb__top{display:grid!important;grid-template-columns:120px 1fr 120px;align-items:center}
+.lb__top .lb__close{justify-self:end}
+.lb__cap{text-align:center}
+.lb__cap small{display:inline-block!important;padding:4px 10px;border-radius:999px;background:var(--amarillo);color:var(--ciruela)!important;margin-bottom:6px;font-size:10.5px!important}
+.lb__cap small[data-cat="violin"]{background:var(--magenta);color:#fff!important}
+.lb__cap small[data-cat="clases"]{background:var(--naranja);color:#fff!important}
+.lb__cap small[data-cat="comunidad"]{background:var(--coral);color:#fff!important}
+.lb__cap b{display:block}
+.lb__stage{position:relative;display:flex!important;align-items:center;justify-content:center;gap:24px;padding:0 28px!important}
+.lb__img{flex:1;height:100%;min-width:0}
+.lb__img img{border-radius:16px!important;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+.lb__side{flex:none;width:54px!important;height:54px!important;background:rgba(255,255,255,.08)!important}
+.lb__side:hover{background:#fff!important}
+.lb__thumbs{display:flex;gap:10px;justify-content:center;padding:18px 28px 24px;overflow-x:auto;scrollbar-width:none}
+.lb__thumbs::-webkit-scrollbar{display:none}
+.lb__th{flex:none;width:76px;height:54px;padding:0;border:0;border-radius:10px;overflow:hidden;cursor:pointer;opacity:.45;outline:2px solid transparent;outline-offset:2px;transition:opacity .4s,outline-color .4s,transform .4s;background:#333}
+.lb__th img{width:100%;height:100%;object-fit:cover;display:block}
+.lb__th:hover{opacity:.8}
+.lb__th.is-on{opacity:1;outline-color:var(--amarillo);transform:translateY(-2px)}
+.lb__bottom{display:none!important}
+@media (max-width:640px){
+  .lb__top{grid-template-columns:60px 1fr 60px}
+  .lb__stage{padding:0 8px!important;gap:6px}
+  .lb__side{width:40px!important;height:40px!important}
+  .lb__th{width:58px;height:42px}
+  .lb__thumbs{justify-content:flex-start;padding:14px 14px 18px}
+}
+
+/* v45 · página Galería: barra de pestañas más limpia */
+.gal__bar{border-bottom:1px solid rgba(43,21,48,.1)}
+.mo__cap small{display:table!important}

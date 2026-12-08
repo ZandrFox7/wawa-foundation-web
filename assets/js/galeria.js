@@ -105,15 +105,13 @@ const FOTOS = [
   lb.setAttribute('aria-modal', 'true');
   lb.setAttribute('aria-label', 'Visor de fotos');
   lb.innerHTML = `
-    <div class="lb__top"><span class="lb__n"></span><button class="lb__btn lb__close" type="button" aria-label="Cerrar">${I.close}</button></div>
-    <figure class="lb__stage"><div class="lb__img"></div></figure>
-    <div class="lb__bottom">
-      <p class="lb__cap"><small></small><b></b></p>
-      <div class="lb__navs">
-        <button class="lb__btn prev" type="button" aria-label="Anterior"><span style="display:grid;rotate:180deg">${I.chev}</span></button>
-        <button class="lb__btn next" type="button" aria-label="Siguiente">${I.chev}</button>
-      </div>
-    </div>`;
+    <div class="lb__top"><span class="lb__n"></span><p class="lb__cap"><small></small><b></b></p><button class="lb__btn lb__close" type="button" aria-label="Cerrar">${I.close}</button></div>
+    <figure class="lb__stage">
+      <button class="lb__btn lb__side prev" type="button" aria-label="Anterior"><span style="display:grid;rotate:180deg">${I.chev}</span></button>
+      <div class="lb__img"></div>
+      <button class="lb__btn lb__side next" type="button" aria-label="Siguiente">${I.chev}</button>
+    </figure>
+    <div class="lb__thumbs" role="tablist" aria-label="Miniaturas"></div>`;
   document.body.appendChild(lb);
   const box = lb.querySelector('.lb__img');
   let idx = 0, ultimoFoco = null;
@@ -130,12 +128,21 @@ const FOTOS = [
     lb.querySelector('.lb__n').textContent = `${pad(idx + 1)} / ${pad(lista.length)}`;
     lb.querySelector('.lb__cap small').textContent = CATEGORIAS[f.cat];
     lb.querySelector('.lb__cap b').textContent = f.titulo;
+    lb.querySelector('.lb__cap small').dataset.cat = f.cat;
+    const th = lb.querySelector('.lb__thumbs');
+    if (th.dataset.n !== String(lista.length) || th.dataset.c !== cat) {
+      th.innerHTML = lista.map((t, k) => t.src ? `<button type="button" class="lb__th" data-k="${k}" aria-label="${t.titulo}"><img src="${t.src}" alt="" loading="lazy"></button>` : '').join('');
+      th.dataset.n = String(lista.length); th.dataset.c = cat;
+    }
+    th.querySelectorAll('.lb__th').forEach(b => b.classList.toggle('is-on', +b.dataset.k === idx));
+    const on = th.querySelector('.is-on'); if (on) th.scrollTo({ left: on.offsetLeft - th.clientWidth / 2 + on.clientWidth / 2, behavior: 'smooth' });
   };
   const open = (i) => { ultimoFoco = document.activeElement; box.innerHTML = ''; show(i); lb.classList.add('open'); document.documentElement.classList.add('lb-open'); lb.querySelector('.lb__close').focus({ preventScroll: true }); };
   const close = () => { lb.classList.remove('open'); document.documentElement.classList.remove('lb-open'); if (ultimoFoco) ultimoFoco.focus({ preventScroll: true }); };
   grid.addEventListener('click', e => { const it = e.target.closest('.g-item'); if (it) open(+it.dataset.i); });
   grid.addEventListener('keydown', e => { const it = e.target.closest('.g-item'); if (it && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(+it.dataset.i); } });
   lb.querySelector('.lb__close').onclick = close;
+  lb.querySelector('.lb__thumbs').addEventListener('click', e => { const b = e.target.closest('.lb__th'); if (b) show(+b.dataset.k); });
   lb.querySelector('.prev').onclick = () => show(idx - 1);
   lb.querySelector('.next').onclick = () => show(idx + 1);
   lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb__stage')) close(); });
@@ -151,4 +158,7 @@ const FOTOS = [
 
   render(false);
   moverInd();
+  // abrir una foto directo desde Inicio: galeria.html#foto=nombre.jpg
+  const m = location.hash.match(/foto=([^&]+)/);
+  if (m) { const k = lista.findIndex(f => f.src.endsWith(decodeURIComponent(m[1]))); if (k >= 0) setTimeout(() => open(k), 600); }
 })();
