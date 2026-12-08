@@ -1528,3 +1528,22 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .ga__ico{width:40px;height:40px}
   .ga__t b{font-size:16px}
 }
+/* Cómo apoyar abierto, sin tarjeta */
+.ga__panel{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;align-items:center}
+.ga__media{position:relative;min-height:0;aspect-ratio:4/5;border-radius:28px;overflow:hidden}
+.ga__media::before{content:"";position:absolute;z-index:-1;inset:auto -22px -22px auto;width:70%;height:70%;border-radius:28px;background-image:radial-gradient(var(--amarillo) 2px,transparent 2.2px);background-size:16px 16px;opacity:.7}
+.ga__panel .ga__media{overflow:visible}
+.ga__media img{border-radius:28px}
+.ga__media::after{border-radius:28px}
+.ga__content{padding:0!important}
+.ga__list a{padding:16px 0}
+.ga__list a:hover{background:none;padding-left:8px}
+@media (max-width:1000px){
+  .ga__panel{grid-template-columns:1fr;gap:40px}
+  .ga__media{height:auto;aspect-ratio:16/10;max-width:640px}
+}
+@media (max-width:640px){
+  .ga__media{aspect-ratio:4/3}
+  .ga__media::before{inset:auto -10px -10px auto}
+  .ga__media,.ga__media img,.ga__media::after{border-radius:20px}
+}
