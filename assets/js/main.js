@@ -332,8 +332,18 @@ function loader() {
       document.body.classList.add('is-loaded');
     }), espera);
   };
-  const fuentes = document.fonts ? document.fonts.ready : Promise.resolve();
-  const listo = () => Promise.race([fuentes, new Promise(r => setTimeout(r, 900))]).then(ocultar);
+  // esperar a que la hoja de Google Fonts cargue y sus letras estén listas,
+  // así el texto no "salta" cuando el loader ya se fue
+  const hojaFuentes = () => new Promise(r => {
+    const k = document.querySelector('link[href*="fonts.googleapis"][media="print"]');
+    if (!k || k.sheet) return r();
+    k.addEventListener('load', r, { once: true }); k.addEventListener('error', r, { once: true });
+  });
+  const letras = () => document.fonts
+    ? Promise.all([document.fonts.load('800 1em "Baloo 2"'), document.fonts.load('400 1em Nunito')]).catch(() => {})
+    : Promise.resolve();
+  const listo = () => Promise.race([hojaFuentes().then(letras), new Promise(r => setTimeout(r, 1400))])
+    .then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))).then(ocultar);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', listo); else listo();
   setTimeout(ocultar, 2500);
 
@@ -348,10 +358,10 @@ function loader() {
     e.preventDefault();
     l.classList.add('is-leaving');
     l.classList.remove('is-done');
-    setTimeout(() => { location.href = url.href; }, 520);
+    setTimeout(() => { location.href = url.href; }, 380);
   });
   // al volver con "atrás", la página viene de caché: quitar el loader
-  addEventListener('pageshow', e => { if (e.persisted) { l.classList.remove('is-leaving'); l.classList.add('is-done'); } });
+  addEventListener('pageshow', e => { if (e.persisted) { l.classList.remove('is-leaving'); l.classList.add('is-done'); document.body.classList.add('is-loaded'); } });
   // precarga la página siguiente al pasar el mouse o tocar un enlace
   const pre = new Set();
   const precargar = e => {
