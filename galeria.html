@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>try{if(sessionStorage.getItem('wawa-visto'))document.documentElement.classList.add('visto')}catch(e){}</script>
 <link rel="stylesheet" href="assets/css/styles.css">
 <!-- Ajuste Windows 125%/150%: siempre al final de los CSS -->
 <link rel="stylesheet" href="assets/css/escala-windows.css">
@@ -38,24 +39,29 @@
   </div>
   <img class="mountains" src="assets/img/montanas.svg" alt="" aria-hidden="true">
 </section>
-<section class="section">
+<section class="section gal">
   <div class="container">
-    <div class="filters reveal" id="filters" role="toolbar" aria-label="Filtrar por categoría"></div>
-    <div class="gallery" id="gallery" aria-live="polite"></div>
-    <div class="g-foot">
-      <button class="btn btn--dark" id="load-more" type="button">Ver más fotos</button>
-      <small id="g-count"></small>
+    <div class="gal__bar reveal">
+      <div class="gal__tabs" id="filters" role="tablist" aria-label="Filtrar por categoría"><span class="gal__ind" aria-hidden="true"></span></div>
+      <small class="gal__count" id="g-count"></small>
     </div>
+    <div class="gallery" id="gallery" aria-live="polite"></div>
+    <div class="g-foot"><button class="btn btn--dark" id="load-more" type="button">Ver más fotos</button></div>
   </div>
 </section>
 
-<section class="section--tight" style="padding-top:0">
-  <div class="container">
-    <div class="head head--center reveal"><span class="eyebrow">En video</span><h2>Escúchanos tocar</h2><p>Espacio para videos de recitales (YouTube).</p></div>
-    <div class="split">
-      <div class="ph ph--m reveal reveal--left" data-label="Video: recital (pega aquí el iframe de YouTube)" style="aspect-ratio:16/9"></div>
-      <div class="ph ph--y reveal reveal--right" data-label="Video: orquesta (pega aquí el iframe de YouTube)" style="aspect-ratio:16/9"></div>
+<section class="gal-video">
+  <div class="container gal-video__in">
+    <div class="gal-video__txt reveal">
+      <span class="eyebrow">En video</span>
+      <h2>Escúchanos tocar</h2>
+      <p>Recitales, conciertos de Navidad y ensayos de la orquesta Wawa en nuestro canal de YouTube.</p>
+      <a class="link-yt" href="https://www.youtube.com/@WawaFoundationPeru" target="_blank" rel="noopener">Ir al canal de YouTube <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
+    <a class="gal-video__media reveal" href="https://www.youtube.com/@WawaFoundationPeru" target="_blank" rel="noopener" aria-label="Ver videos en YouTube" style="--d:.15s">
+      <img src="assets/img/fotos/concierto-navidad.jpg" alt="Concierto Melodías de la Infancia" loading="lazy">
+      <span class="gal-video__play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+    </a>
   </div>
 </section>
 

@@ -312,17 +312,55 @@ function contactForm() {
   });
 }
 
-/* ---------- Loader ---------- */
+/* ---------- Loader + transición entre páginas ----------
+   - Primera visita de la sesión: loader con el logo (breve).
+   - Páginas siguientes: solo un fundido suave, sin esperar a que carguen todas las imágenes.
+   - Al hacer clic en un enlace interno, la página se desvanece antes de cambiar. */
 function loader() {
+  const root = document.documentElement;
   const l = document.getElementById('loader');
-  if (!l) return;
+  const primera = !root.classList.contains('visto');
+  try { sessionStorage.setItem('wawa-visto', '1'); } catch (e) {}
+  let hecho = false;
   const t0 = performance.now();
   const ocultar = () => {
-    const espera = Math.max(0, 700 - (performance.now() - t0)); // que se vea al menos un instante
-    setTimeout(() => { l.classList.add('is-done'); document.body.classList.add('is-loaded'); setTimeout(() => l.remove(), 900); }, espera);
+    if (hecho) return; hecho = true;
+    const espera = primera ? Math.max(0, 650 - (performance.now() - t0)) : 0;
+    setTimeout(() => {
+      requestAnimationFrame(() => {
+        document.body.classList.add('is-loaded');
+        if (l) { l.classList.add('is-done'); setTimeout(() => l.remove(), 800); }
+      });
+    }, espera);
   };
-  if (document.readyState === 'complete') ocultar(); else addEventListener('load', ocultar);
-  setTimeout(ocultar, 4000); // por si alguna imagen tarda demasiado
+  // basta con el DOM listo y las fuentes (máx. 1.2 s), no hace falta esperar todas las fotos
+  const listo = () => Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, primera ? 1200 : 350))]).then(ocultar);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', listo); else listo();
+  setTimeout(ocultar, 2500);
+
+  // salida suave al navegar entre páginas del sitio
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target === '_blank' || a.hasAttribute('download')) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
+    if (url.pathname === location.pathname && url.hash) return; // ancla en la misma página
+    e.preventDefault();
+    root.classList.add('is-leaving');
+    setTimeout(() => { location.href = url.href; }, 320);
+  });
+  // al volver con el botón atrás, quitar el fundido
+  addEventListener('pageshow', e => { if (e.persisted) root.classList.remove('is-leaving'); });
+  // precargar la página al pasar el mouse por un enlace
+  const pre = new Set();
+  document.addEventListener('pointerover', e => {
+    const a = e.target.closest('a[href$=".html"]');
+    if (!a || pre.has(a.href)) return;
+    pre.add(a.href);
+    const k = document.createElement('link'); k.rel = 'prefetch'; k.href = a.href; document.head.appendChild(k);
+  }, { passive: true });
 }
 
 /* ---------- Cursor con palpitación (solo mouse) ---------- */
@@ -358,7 +396,7 @@ function smoothWheel() {
   };
   addEventListener('wheel', e => {
     if (e.ctrlKey || e.defaultPrevented) return;                         // zoom del navegador
-    if (document.body.classList.contains('menu-open') || document.body.style.overflow === 'hidden') return;
+    if (document.body.classList.contains('menu-open') || document.body.style.overflow === 'hidden' || document.documentElement.classList.contains('lb-open')) return;
     // deja scrollear normal dentro de cajas con su propio scroll
     for (let n = e.target; n && n !== document.body; n = n.parentElement) {
       if (n.scrollHeight > n.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(n).overflowY)) return;
