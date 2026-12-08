@@ -2132,7 +2132,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
 /* v45 · Momentos Wawa (Inicio) */
 .hp-mom{padding:80px 0!important}
 .hp-mom .head{align-items:end;margin-bottom:32px}
-.mo__aside{gap:16px!important}
+.mo__aside{gap:12px!important}
 .momentos{gap:14px!important}
 .mo__item{border-radius:20px!important;--cc:var(--amarillo);--ct:var(--ciruela)}
 .mo__item[data-cat="clases"]{--cc:var(--naranja);--ct:#fff}
@@ -2294,3 +2294,9 @@ html.lb-open,html.lb-open body{overflow:hidden}
 /* v52: transición nativa entre páginas (sin cuadro en blanco al cambiar de documento) */
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation:none}
+/* v53: loader en rombo */
+.loader__in{background:none!important;box-shadow:none!important;padding:0!important;width:360px;height:360px;justify-content:center;gap:12px!important;border-radius:0!important;isolation:isolate}
+.loader__in::before{content:"";position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px 0 0 -125px;background:#fff;border-radius:34px;transform:rotate(45deg);box-shadow:0 26px 60px rgba(120,60,0,.28);z-index:-1}
+.loader__in img{width:158px!important;margin-top:0}
+.loader .eq{height:24px!important}.loader .eq span{width:6px!important;height:24px!important}
+.loader small{font-size:11px!important}
