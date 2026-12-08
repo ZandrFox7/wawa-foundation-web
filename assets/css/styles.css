@@ -1945,3 +1945,23 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .gal-video{padding:56px 0!important}
   .gal-video__wrap{padding:14px 0 0 14px}
 }
+
+/* v34 · revisión general: consistencia y simetría */
+.gvs::before{display:none!important}
+.gvs--soft{background:#FFF6E0}
+.gvs--soft .head{margin-bottom:36px}
+.gvs--soft .gv{cursor:pointer}
+/* pilares con colores del logo */
+.pillar{border-top:4px solid var(--amarillo)!important;border-radius:2px}
+.pillar:nth-child(2){border-top-color:var(--magenta)!important}
+.pillar:nth-child(3){border-top-color:var(--naranja)!important}
+.pillar:nth-child(4){border-top-color:var(--coral)!important}
+.pillar h3{color:var(--ciruela)}
+/* kinder: ilustración de llama en vez de espacio vacío */
+.ph--llama{background:#fff radial-gradient(rgba(251,181,0,.45) 2px,transparent 2.5px) 0 0/22px 22px!important;border:0!important;box-shadow:0 24px 50px -28px rgba(43,21,48,.4)}
+.ph--llama img{position:static!important;width:38%!important;height:auto!important;object-fit:contain!important}
+.prog-row__media .ph{border:0;box-shadow:0 24px 50px -28px rgba(43,21,48,.45)}
+.about__duo{display:grid!important;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.about__duo .ph{margin:0!important;transform:none!important;aspect-ratio:3/4;min-height:0;border:0;border-radius:22px;box-shadow:0 24px 50px -28px rgba(43,21,48,.45)}
+.about__duo .ph:nth-child(1){border-bottom:5px solid var(--amarillo)}
+.about__duo .ph:nth-child(2){border-bottom:5px solid var(--magenta)}
