@@ -73,9 +73,9 @@ const FOTOS = [
     lista = fotos.filter(f => cat === 'todas' || f.cat === cat);
     const pintar = () => {
       grid.innerHTML = lista.slice(0, visibles).map((f, i) => `
-        <figure class="g-item ${forma(i)}" style="--i:${i % POR_PAGINA}" data-i="${i}" tabindex="0" role="button" aria-label="Ampliar: ${f.titulo}">
+        <figure class="g-item ${forma(i)}" data-cat="${f.cat}" style="--i:${i % POR_PAGINA}" data-i="${i}" tabindex="0" role="button" aria-label="Ampliar: ${f.titulo}">
           ${media(f)}
-          <figcaption class="g-cap"><small>${CATEGORIAS[f.cat]}</small><b>${f.titulo}</b></figcaption>
+          <figcaption class="g-cap"><small>${CATEGORIAS[f.cat]}</small><b>${f.titulo}</b></figcaption><span class="g-zoom" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
         </figure>`).join('');
       requestAnimationFrame(() => grid.classList.remove('is-out'));
       masBtn.hidden = visibles >= lista.length;
