@@ -1,0 +1,30 @@
+/* ==========================================================
+   Windows con escala al 125% o 150%: que la web se vea igual que al 100%.
+   Windows agranda todo (1920x1080 al 125% -> el navegador ve 1536x~730).
+   Esta web está maquetada en px, así que en vez de cambiar el font-size
+   base se usa `zoom` en <html>, que reduce TODO en la misma proporción
+   (letras, contenedor 1200px, íconos, alturas): 1/1.25 = .8 y 1/1.5 = .667.
+   `zoom` es estándar en Chrome, Edge, Safari y Firefox 126+.
+   Cárgalo DESPUÉS de todos los demás CSS.
+   Al 100%, en celulares y en tablets no cambia nada.
+   ========================================================== */
+
+/* ---------- Escala 125% ---------- */
+@media (min-width: 1200px) and (min-resolution: 1.2dppx) and (max-resolution: 1.3dppx) {
+  html { zoom: .8; }
+}
+
+/* ---------- Escala 150% ---------- */
+@media (min-width: 1100px) and (min-resolution: 1.45dppx) and (max-resolution: 1.55dppx) {
+  html { zoom: .6667; }
+}
+
+/* Pantallas anchas pero bajas sin escala (1366x768, 1280x720...):
+   solo se acorta el hero para que no tape todo */
+@media (min-width: 992px) and (max-height: 820px) and (max-resolution: 1.15dppx) {
+  .hero { padding: 40px 0 170px; }
+  .hero__art { width: min(360px, 100%); }
+  .hero h1 { font-size: clamp(38px, 4.4vw, 54px); }
+  .page-hero { padding: 50px 0 150px; }
+  .scroll-hint { display: none; }
+}
