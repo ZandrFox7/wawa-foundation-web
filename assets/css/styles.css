@@ -1581,3 +1581,38 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .pc__tile{place-items:start center;background:linear-gradient(160deg,#FFC21F 0%,var(--amarillo) 45%,#F29E00 100%)}
 .pc__tile img{width:30%;margin:16% 0 0}
 @media (max-width:640px){.pc__link{aspect-ratio:1/1}.pc__tile img{width:26%;margin-top:10%}}
+
+/* ===== v22 · Cómo apoyar morado compacto ===== */
+.gvs--compact{padding:76px 0 84px}
+.gvs__top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:end;margin-bottom:40px}
+.gvs__top h2{margin:12px 0 0;color:#fff}
+.gvs__side p{color:#E9DDEB;font-size:16.5px;line-height:1.7;margin:0 0 20px;max-width:520px}
+.gvs__cards--4{grid-template-columns:repeat(4,1fr);gap:18px}
+.gvs--compact .gv{padding:24px 22px}
+.gvs--compact .gv__ico{width:46px;height:46px;border-radius:14px;margin-bottom:16px}
+.gvs--compact .gv h3{font-size:19px}
+.gvs--compact .gv p{font-size:15px;margin-bottom:16px}
+@media (max-width:1100px){
+  .gvs__top{grid-template-columns:1fr;gap:18px}
+  .gvs__cards--4{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .gvs--compact{padding:56px 0 60px}
+  .gvs__cards--4{grid-template-columns:1fr 1fr;gap:10px}
+  .gvs--compact .gv{padding:18px 16px;border-radius:18px}
+  .gvs--compact .gv__ico{width:38px;height:38px;border-radius:12px;margin-bottom:12px}
+  .gvs--compact .gv__ico svg{width:18px;height:18px}
+  .gvs--compact .gv h3{font-size:16px}
+  .gvs--compact .gv p{font-size:13.5px;line-height:1.5;margin-bottom:12px}
+  .gvs--compact .gv__more{font-size:13px}
+  .gvs--compact .gv__more i{width:26px;height:26px}
+}
+
+/* ===== v23 · franjas de color para separar secciones ===== */
+.band{background:#FFF6E0}
+.about-sistema,.gal-video{background:#FFF6E0}
+.ab.band{padding:96px 0}
+.hp-mom{padding-top:88px}
+.ab.band .ab__small{border-color:#FFF6E0}
+.ab.band .deco--dots{opacity:.55}
+@media (max-width:640px){.ab.band{padding:64px 0}.hp-mom{padding-top:60px}}
