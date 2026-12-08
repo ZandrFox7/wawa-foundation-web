@@ -1809,3 +1809,15 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .pc__link:hover .pc__more i{transform:translateX(5px)}
 .st2::before{right:calc(25% - 60px)}
 .pc__media .pc__ico{left:24px!important;right:auto!important}
+
+/* v29 · Cómo apoyar en Inicio: fondo claro rosado del logo */
+.gvs.dark{background:#FDEBF2!important;color:var(--ciruela)}
+.gvs::before{background:radial-gradient(rgba(230,35,110,.22) 2px,transparent 2.5px) 0 0/18px 18px!important;width:260px!important;height:180px!important;right:3%!important;top:40px!important;border-radius:0!important}
+.gvs::after{display:none!important}
+.gvs.dark .eyebrow{color:var(--magenta)!important}
+.gvs.dark h2,.gvs__top h2{color:var(--ciruela)!important}
+.gvs__side p{color:#5C4A5F!important}
+.gvs.dark .btn--yellow{background:var(--magenta)!important;color:#fff!important;box-shadow:0 14px 26px -14px var(--magenta)}
+.gvs.dark .link-light{color:var(--ciruela)!important}
+.gvs--compact .gv{box-shadow:0 20px 36px -22px rgba(120,20,60,.55)!important}
+.gvs::before{width:150px!important;height:150px!important;right:24px!important;top:auto!important;bottom:30px}
