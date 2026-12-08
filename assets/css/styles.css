@@ -2045,3 +2045,33 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .stat__ico{border-radius:50%!important;background:var(--c)!important;color:var(--t)!important;box-shadow:0 10px 20px -10px var(--c)}
 .stat b{color:var(--ciruela)}
 .stat:nth-child(3) b{color:var(--naranja)}
+
+/* v40 · Contacto: mapa compacto en dos columnas */
+.mapa2{padding:76px 0}
+.mapa2__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.mapa2__txt .h2{margin:12px 0 22px}
+.mapa2__list{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid rgba(43,21,48,.12)}
+.mapa2__list li{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid rgba(43,21,48,.12)}
+.mapa2__ico{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:0 10px 20px -10px var(--c)}
+.mapa2__ico svg{width:19px;height:19px}
+.mapa2__list small{display:block;font-size:11.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#8B7A8E}
+.mapa2__list b{display:block;font-size:15.5px;color:var(--ciruela);line-height:1.4}
+.mapa2__btns{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.mapa2__map{position:relative;height:340px;border-radius:24px;overflow:hidden;background:#EFE6DA;border:6px solid #fff;box-shadow:0 26px 50px -28px rgba(43,21,48,.5)}
+.mapa2__map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:900px){.mapa2__grid{grid-template-columns:1fr;gap:32px}.mapa2__map{height:280px}}
+@media (max-width:560px){.mapa2{padding:52px 0}}
+
+/* v41 · barra de datos más sutil */
+.stats__box::before{display:none}
+.stats__box{box-shadow:0 20px 44px -30px rgba(43,21,48,.35)!important;border:1px solid rgba(43,21,48,.06)}
+.stat:nth-child(1){--s:#FFF3D1;--ic:#C98A00}
+.stat:nth-child(2){--s:#FDE6EF;--ic:var(--magenta)}
+.stat:nth-child(3){--s:#FFEBD6;--ic:#E07A00}
+.stat:nth-child(4){--s:#FDE5E2;--ic:var(--coral)}
+.stat__ico{width:48px;height:48px;flex:0 0 48px!important;background:var(--s)!important;color:var(--ic)!important;box-shadow:none!important}
+.stat__ico svg{width:21px;height:21px}
+.stat{padding:24px 24px!important}
+.stat b{font-size:23px!important;color:var(--ciruela)!important}
+.stat:hover{background:#FFFCF5!important}
+.stat:hover .stat__ico{transform:translateY(-3px)!important}
