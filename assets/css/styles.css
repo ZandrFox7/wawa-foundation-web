@@ -2077,3 +2077,22 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .stat:hover .stat__ico{transform:translateY(-3px)!important}
 .stats>.container{max-width:min(1380px,calc(100% - 48px))!important;width:100%}
 .stats>.container{max-width:min(1260px,calc(100% - 150px))!important}@media (max-width:900px){.stats>.container{max-width:calc(100% - 32px)!important}}
+
+/* v42 · Nosotros: Quiénes somos compacto */
+.nx2{padding:64px 0!important}
+.nx2__grid{gap:56px!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important}
+.nx2__media{max-width:500px;padding:16px 48px 52px 16px!important}
+.nx2__frame{border-width:4px!important}
+.nx2__small{border-width:6px!important;width:42%!important}
+.nx2__badge{left:28px!important;bottom:20px!important;padding:12px 16px!important;max-width:150px!important}
+.nx2__badge b{font-size:26px!important}
+.nx2__badge small{font-size:10.5px!important}
+.nx2__txt .h2{font-size:clamp(28px,2.8vw,38px)!important;margin:10px 0 12px!important;line-height:1.15}
+.nx2__txt p{font-size:15.5px!important;margin:0!important;line-height:1.7}
+.nx2__facts{margin-top:22px!important}
+.nx2__facts li{padding:14px 14px 14px 0!important;grid-template-columns:38px 1fr!important;column-gap:12px!important}
+.nx2__facts li:nth-child(even){padding-left:18px!important}
+.nx2__ico{width:38px!important;height:38px!important}
+.nx2__ico svg{width:17px!important;height:17px!important}
+.nx2__facts small{font-size:10.5px!important}
+.nx2__facts b{font-size:14.5px!important}
