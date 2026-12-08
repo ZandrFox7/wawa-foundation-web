@@ -1821,3 +1821,37 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .gvs.dark .link-light{color:var(--ciruela)!important}
 .gvs--compact .gv{box-shadow:0 20px 36px -22px rgba(120,20,60,.55)!important}
 .gvs::before{width:150px!important;height:150px!important;right:24px!important;top:auto!important;bottom:30px}
+
+/* v30 · Contacto simétrico */
+.contact--v2 .contact__grid{grid-template-columns:1fr 1fr!important;align-items:stretch!important}
+.contact--v2 .contact__info,.contact--v2 .cform{display:flex;flex-direction:column}
+.contact--v2 .contact__info{padding-right:56px}
+.contact--v2 .cform{padding-left:56px;gap:0!important}
+.contact--v2 .contact__info .h2{margin:12px 0 14px;font-size:clamp(30px,3vw,42px)}
+.contact--v2 .cform__head{margin:0 0 26px!important}
+.contact--v2 .cform__head h3{margin:12px 0 6px!important;font-size:clamp(30px,3vw,42px)!important;line-height:1.15}
+.contact--v2 .cform__head p,.contact--v2 .lead{font-size:16.5px!important;line-height:1.7;color:#5C4A5F;margin:0 0 26px!important}
+.contact--v2 .cform__head p{margin:0!important}
+.contact--v2 .chips{margin:0 0 22px!important}
+.contact--v2 .row2{gap:24px;margin-bottom:22px}
+.contact--v2 .ff{margin-bottom:0}
+.contact--v2 .cform>.ff{margin-bottom:26px}
+.contact--v2 .ff textarea{min-height:110px}
+.contact--v2 .cform__btns{margin-top:auto}
+.contact--v2 .cform .form__note{margin:14px 0 0!important}
+.contact--v2 .contact__social{margin-top:auto;padding-top:24px}
+.contact--v2 .clist{margin-bottom:0!important}
+.contact--v2 .clist__arr{display:none}
+@media (max-width:980px){.contact--v2 .contact__grid{grid-template-columns:1fr!important}.contact--v2 .contact__info{padding-right:0}.contact--v2 .cform{padding-left:0}}
+.contact--v2 .contact__info>.eyebrow,.contact--v2 .cform__head .eyebrow{margin:0!important;display:inline-flex}
+.contact--v2 .contact__info .h2,.contact--v2 .cform__head h3{margin:14px 0 12px!important;font-size:40px!important;line-height:1.15!important;min-height:92px;display:flex;align-items:flex-start}
+.contact--v2 .contact__info .lead{min-height:56px;margin:0 0 28px!important}
+.contact--v2 .cform__head{margin:0 0 28px!important}
+.contact--v2 .cform__head p{min-height:56px}
+.contact--v2 .contact__social{padding-bottom:34px}
+.contact--v2>.deco{display:none}
+@media (max-width:980px){.contact--v2 .contact__info .h2,.contact--v2 .cform__head h3{min-height:0;font-size:32px!important}.contact--v2 .lead,.contact--v2 .cform__head p{min-height:0}.contact--v2 .contact__social{padding-bottom:0}}
+.contact--v2 .contact__info .h2,.contact--v2 .cform__head h3{display:block!important;min-height:0!important}
+.contact--v2 .contact__info .lead,.contact--v2 .cform__head p{min-height:0!important}
+.contact--v2 .contact__info,.contact--v2 .cform{padding-top:0!important;margin-top:0!important}
+.contact--v2 .contact__info,.contact--v2 .cform__head{display:flex!important;flex-direction:column;align-items:flex-start;gap:0!important}.contact--v2 .contact__info .clist,.contact--v2 .contact__info .contact__social{align-self:stretch}.contact--v2 .contact__info>.eyebrow,.contact--v2 .cform__head .eyebrow{display:flex!important}
