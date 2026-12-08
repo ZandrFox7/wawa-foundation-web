@@ -2182,3 +2182,46 @@ html.lb-open,html.lb-open body{overflow:hidden}
 /* v45 · página Galería: barra de pestañas más limpia */
 .gal__bar{border-bottom:1px solid rgba(43,21,48,.1)}
 .mo__cap small{display:table!important}
+
+/* v46 · revisión responsive */
+@media (max-width:980px){
+  .nx2__grid{grid-template-columns:1fr!important;gap:36px!important}
+  .nx2__media{max-width:560px;margin:0 auto;width:100%}
+}
+@media (max-width:640px){
+  .nx2__media{padding:12px 30px 44px 12px!important}
+  .nx2__badge{left:20px!important;bottom:14px!important;padding:10px 12px!important;max-width:128px!important}
+  .nx2__badge b{font-size:22px!important}
+  .nx2__facts{grid-template-columns:1fr!important}
+  .nx2__facts li,.nx2__facts li:nth-child(even){padding:12px 0!important;border-left:0!important}
+  /* barra de datos: 2x2 con ícono arriba */
+  .stats__box{grid-template-columns:1fr 1fr!important}
+  .stat{flex-direction:column;align-items:flex-start;gap:10px!important;padding:18px 16px!important;border-bottom:1px solid var(--linea)}
+  .stat:nth-child(2n){border-right:0}
+  .stat:nth-child(n+3){border-bottom:0}
+  .stat__ico{width:40px!important;height:40px!important;flex:0 0 40px!important}
+  .stat__ico svg{width:18px;height:18px}
+  .stat b{font-size:19px!important}
+  .stat small{font-size:12.5px!important}
+  /* tarjetas de apoyo: una columna, contenido en fila */
+  .gvs__cards--4{grid-template-columns:1fr!important;gap:12px!important}
+  .gvs--compact .gv{display:grid!important;grid-template-columns:44px 1fr;column-gap:14px;align-items:start;padding:18px!important}
+  .gvs--compact .gv__ico{grid-row:span 3;margin:0!important}
+  .gvs--compact .gv h3{font-size:17px!important;margin:2px 0 4px!important}
+  .gvs--compact .gv p{margin:0 0 12px!important}
+  /* galería: pestañas deslizables sin cortar el contador */
+  .gal__bar{flex-wrap:wrap;gap:10px}
+  .gal__tabs{overflow-x:auto;scrollbar-width:none;max-width:100%}
+  .gal__tabs::-webkit-scrollbar{display:none}
+  .gal__count{order:-1}
+  /* franja antes del footer: botones en una fila */
+  .px-band__btns{width:100%}
+  .px-band__btns .btn{flex:1;justify-content:center}
+  /* footer: navegación y programas lado a lado */
+  .ft__top{grid-template-columns:1fr 1fr!important;gap:30px 20px!important}
+  .ft__brand,.ft__col:last-child{grid-column:1 / -1}
+  /* mapa */
+  .mapa2__btns{gap:16px}
+  .mapa2__map{height:240px}
+}
+@media (max-width:980px){.hp-mom .head{text-align:left!important;justify-items:start!important;align-items:flex-start!important}.hp-mom .head>div:first-child{order:0}.mo__aside{max-width:none!important}}
