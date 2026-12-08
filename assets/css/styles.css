@@ -1431,3 +1431,16 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .mapa__card{position:static;transform:none;width:auto;border-radius:0;box-shadow:none;padding:24px 22px}
   .mapa__card h2{font-size:21px}
 }
+/* mapa a todo el ancho */
+.mapa{margin-top:8px}
+.mapa .mapa__box{height:520px;border-radius:0;box-shadow:none}
+.mapa__wrap{position:relative;height:100%;pointer-events:none}
+.mapa__wrap .mapa__card{pointer-events:auto;left:0}
+@media (max-width:760px){
+  .mapa .mapa__box{height:auto;border-radius:0}
+  .mapa__wrap{height:auto;padding:0}
+  .mapa__wrap .mapa__card{border-radius:0}
+}
+.mapa__wrap{height:100%}
+.mapa__wrap .mapa__card{top:0;bottom:0;margin:auto 0;height:fit-content;transform:none;left:20px}
+@media (max-width:760px){.mapa__wrap .mapa__card{position:static;margin:0}}
