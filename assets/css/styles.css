@@ -1888,3 +1888,11 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .nx2__facts{grid-template-columns:1fr}
   .nx2__facts li:nth-child(even){padding-left:0;border-left:0}
 }
+
+/* v32 · menú: subrayado en vez de fondo */
+.nav a,.nav a:hover,.nav a.is-active{background:none!important}
+.nav a::before{display:none!important}
+.nav a::after{content:"";position:absolute;left:16px;right:16px;bottom:4px;height:3px;border-radius:3px;background:var(--magenta);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.nav a:hover::after{transform:scaleX(1);background:var(--amarillo)}
+.nav a.is-active::after{transform:scaleX(1);background:var(--magenta)}
+.nav a.is-active{color:var(--magenta)!important}
