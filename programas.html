@@ -25,7 +25,7 @@
 <style>.loader{position:fixed;inset:0;z-index:1000;background:#FBB500;display:grid;place-items:center}.loader__in{background:#fff;border-radius:36px;padding:34px 44px 26px;display:flex;flex-direction:column;align-items:center;gap:22px}.loader__in img{width:220px;height:auto}.no-js .loader{display:none}</style>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="assets/css/styles.css?v=202612080305">
+<link rel="stylesheet" href="assets/css/styles.css?v=202612080312">
 <!-- Ajuste Windows 125%/150%: siempre al final de los CSS -->
 <link rel="stylesheet" href="assets/css/escala-windows.css">
 </head>
@@ -75,12 +75,13 @@
 <section class="section band">
   <div class="container">
     <div class="head head--split reveal"><div><span class="eyebrow">Inscripciones 2026</span><h2>¿Cómo inscribir a tu wawita?</h2></div><p>Cuatro pasos sencillos. Las vacantes son limitadas.</p></div>
-    <div class="steps">
-      <div class="step reveal"><h3>Contáctanos</h3><p>Llámanos o escríbenos por correo o WhatsApp.</p></div>
-      <div class="step reveal" style="--d:.1s"><h3>Cuéntanos</h3><p>Edad del niño y programa que le interesa.</p></div>
-      <div class="step reveal" style="--d:.2s"><h3>Reserva</h3><p>Te confirmamos horario y vacante.</p></div>
-      <div class="step reveal" style="--d:.3s"><h3>¡A tocar!</h3><p>Inicio de clases: [FECHA].</p></div>
-    </div>
+    <ol class="st2">
+      <li class="st2__i reveal" style="--c:var(--amarillo);--t:var(--ciruela)"><span class="st2__n">1</span><h3>Contáctanos</h3><p>Llámanos o escríbenos por correo o WhatsApp.</p></li>
+      <li class="st2__i reveal" style="--c:var(--magenta);--t:#fff;--d:.1s"><span class="st2__n">2</span><h3>Cuéntanos</h3><p>La edad de tu wawita y el programa que le interesa.</p></li>
+      <li class="st2__i reveal" style="--c:var(--naranja);--t:var(--ciruela);--d:.2s"><span class="st2__n">3</span><h3>Reserva</h3><p>Te confirmamos el horario y su vacante.</p></li>
+      <li class="st2__i reveal" style="--c:var(--coral);--t:#fff;--d:.3s"><span class="st2__n">4</span><h3>¡A tocar!</h3><p>Empieza sus clases con su nuevo grupo.</p></li>
+    </ol>
+    <div class="st2__cta reveal"><a class="btn" href="https://acortar.link/Y5hLm5" target="_blank" rel="noopener">Inscribir a mi wawita <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="link-yt" data-wawa="wa" data-msg="Hola, quiero inscribir a mi wawita">Prefiero escribir por WhatsApp</a></div>
   </div>
 </section>
 
@@ -91,7 +92,9 @@
         <span class="eyebrow">Preguntas frecuentes</span>
         <h2>Resolvemos tus dudas</h2>
         <p>Lo que más nos preguntan las familias antes de inscribir a sus wawitas.</p>
+        <img class="faq-pic" src="assets/img/fotos/ensayo-violines.jpg" alt="Ensayo de violines de las wawitas en Lima" loading="lazy" width="600" height="450">
         <div class="faq-help">
+          <span class="faq-help__ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.3-1.7A11.8 11.8 0 0 0 23.8 12c0-3.2-1.2-6.1-3.4-8.4z"/></svg></span>
           <b>¿No encuentras tu respuesta?</b>
           <span>Escríbenos y te respondemos a la brevedad.</span>
           <a class="link-yt" data-wawa="wa" data-msg="Hola, tengo una consulta sobre las clases de Wawa">Escribir por WhatsApp <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -129,6 +132,6 @@
 
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/js/main.js?v=202612080305"></script>
+<script src="assets/js/main.js?v=202612080312"></script>
 </body>
 </html>
