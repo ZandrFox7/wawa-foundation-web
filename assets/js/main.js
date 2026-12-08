@@ -164,6 +164,7 @@ function renderFooter() {
     </div>
   </section>
   <div class="ft">
+    <div class="ft__stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="container">
       <div class="ft__top">
         <div class="ft__brand">
@@ -190,7 +191,7 @@ function renderFooter() {
             <li><a href="${telLink}">${I.phone}<span>${WAWA.telefono}</span></a></li>
             <li><a href="${mailLink}">${I.mail}<span>${WAWA.correo}</span></a></li>
             <li><a href="${waLink()}" target="_blank" rel="noopener">${I.chat}<span>WhatsApp</span></a></li>
-            <li><span class="ft__plain">${I.pin}<span>Lima, Perú</span></span></li>
+            <li><a href="contacto.html#t-mapa">${I.pin}<span>I.E. 1173 Julio César Tello, Lima</span></a></li>
           </ul>
         </div>
       </div>
