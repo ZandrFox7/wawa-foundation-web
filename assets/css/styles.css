@@ -2233,3 +2233,22 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .loader.is-done .loader__in{transform:scale(.96)!important;opacity:0!important}
 .loader .eq span{height:34px!important;transform-origin:bottom;animation:ldeq 1s ease-in-out infinite!important}
 .loader small{color:#5C4A5F}
+
+/* v48: hero más compacto (menos alto, título y logo algo más chicos) */
+@media (min-width:961px){
+  .hero{padding:44px 0 190px}
+  .hero__grid{gap:52px;grid-template-columns:minmax(0,360px) minmax(0,1fr)}
+  .hero__art{width:min(360px,100%)}
+  .hero h1{font-size:clamp(38px,4.1vw,54px);line-height:1.06}
+  .hero p{font-size:18px;max-width:500px}
+  .hero__txt{gap:20px}
+  .hero__sol{width:96px;top:20px}
+  .scroll-hint{bottom:100px}
+}
+@media (min-width:961px) and (max-height:820px){
+  .hero{padding:30px 0 170px}
+  .hero__art{width:min(310px,100%)}
+  .hero h1{font-size:clamp(36px,3.7vw,48px)}
+  .scroll-hint{display:none}
+}
+@media (max-width:960px){.hero{padding-top:22px}.hero__art{width:min(200px,56vw)}.hero h1{font-size:clamp(30px,8vw,38px)}}
