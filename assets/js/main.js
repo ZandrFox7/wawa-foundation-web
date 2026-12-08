@@ -323,10 +323,10 @@ function loader() {
   const l = document.getElementById('loader');
   if (!l) return;
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let hecho = false;
+  let hecho = false, saliendo = false;
   const t0 = performance.now();
   const ocultar = () => {
-    if (hecho) return; hecho = true;
+    if (hecho || saliendo) return; hecho = true;
     const espera = Math.max(0, 450 - (performance.now() - t0)); // que se alcance a ver el logo
     setTimeout(() => requestAnimationFrame(() => {
       l.classList.add('is-done');
@@ -357,12 +357,17 @@ function loader() {
     if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
     if (url.pathname === location.pathname) return; // misma página o ancla
     e.preventDefault();
+    if (saliendo) return;          // doble clic: ya se está cambiando de página
+    saliendo = true; hecho = true;  // que la carga pendiente no lo esconda a medias
     l.classList.add('is-leaving');
     l.classList.remove('is-done');
     setTimeout(() => { location.href = url.href; }, 380);
+    // si la navegación se cancela, no dejar la pantalla tapada
+    setTimeout(() => { if (document.visibilityState === 'visible' && saliendo) restaurar(); }, 6000);
   });
   // al volver con "atrás", la página viene de caché: quitar el loader
-  addEventListener('pageshow', e => { if (e.persisted) { l.classList.remove('is-leaving'); l.classList.add('is-done'); document.body.classList.add('is-loaded'); } });
+  function restaurar() { saliendo = false; hecho = true; l.classList.remove('is-leaving'); l.classList.add('is-done'); document.body.classList.add('is-loaded'); }
+  addEventListener('pageshow', e => { if (e.persisted) restaurar(); });
   // precarga la página siguiente al pasar el mouse o tocar un enlace
   const pre = new Set();
   const precargar = e => {

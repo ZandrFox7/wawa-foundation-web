@@ -2291,3 +2291,6 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .px-band::before{background:linear-gradient(90deg,rgba(43,21,48,.93) 0%,rgba(43,21,48,.8) 48%,rgba(43,21,48,.42) 100%)!important}
 .px-band h2,.px-band__tag{text-shadow:0 2px 18px rgba(20,8,20,.45)}
 @media (max-width:900px){.px-band::before,.mid-px::before{background:rgba(43,21,48,.84)!important}}
+/* v52: transición nativa entre páginas (sin cuadro en blanco al cambiar de documento) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation:none}
