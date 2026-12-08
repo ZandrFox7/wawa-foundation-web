@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zandrfox7.github.io/wawa-foundation-web/sitemap.xml
