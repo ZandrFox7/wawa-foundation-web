@@ -396,31 +396,57 @@ function cursor() {
 
 /* ---------- Scroll suave con la rueda del mouse ---------- */
 function smoothWheel() {
+  /* Scroll con inercia (tipo Lenis, como toca.pe): la rueda fija un destino y la página
+     se desliza hacia él con frenado suave. Va por tiempo, no por cuadros, así se siente
+     igual en pantallas de 60 Hz y de 144 Hz. */
   if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  let actual = scrollY, destino = scrollY, corriendo = false;
-  const max = () => document.documentElement.scrollHeight - innerHeight;
-  const paso = () => {
-    actual += (destino - actual) * 0.075;
-    if (Math.abs(destino - actual) < 0.5) { actual = destino; corriendo = false; }
-    window.scrollTo({ top: actual, behavior: 'instant' });
+  const root = document.documentElement;
+  root.style.scrollBehavior = 'auto';             // el motor propio reemplaza al smooth nativo
+  const SUAVIDAD = 5.2;                           // menor = más deslizamiento
+  let actual = scrollY, destino = scrollY, corriendo = false, previo = 0;
+  const max = () => root.scrollHeight - innerHeight;
+  const paso = t => {
+    const dt = Math.min(0.05, (t - previo) / 1000 || 0.016); previo = t;
+    actual += (destino - actual) * (1 - Math.exp(-SUAVIDAD * dt));
+    if (Math.abs(destino - actual) < 0.3) { actual = destino; corriendo = false; }
+    window.scrollTo(0, actual);
     if (corriendo) requestAnimationFrame(paso);
   };
+  const arrancar = () => { if (!corriendo) { corriendo = true; previo = performance.now(); requestAnimationFrame(paso); } };
   addEventListener('wheel', e => {
     if (e.ctrlKey || e.defaultPrevented) return;                         // zoom del navegador
-    if (document.body.classList.contains('menu-open') || document.body.style.overflow === 'hidden' || document.documentElement.classList.contains('lb-open')) return;
-    // deja scrollear normal dentro de cajas con su propio scroll
-    for (let n = e.target; n && n !== document.body; n = n.parentElement) {
+    if (document.body.classList.contains('menu-open') || document.body.style.overflow === 'hidden' || root.classList.contains('lb-open')) return;
+    for (let n = e.target; n && n !== document.body; n = n.parentElement) {   // cajas con scroll propio
       if (n.scrollHeight > n.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(n).overflowY)) return;
     }
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;               // gesto horizontal
     e.preventDefault();
     const d = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
     if (!corriendo) actual = destino = scrollY;
-    destino = Math.max(0, Math.min(max(), destino + d * 1.1));
-    if (!corriendo) { corriendo = true; requestAnimationFrame(paso); }
+    destino = Math.max(0, Math.min(max(), destino + d));
+    arrancar();
   }, { passive: false });
-  // si se usa teclado, barra o enlaces, se sincroniza
+  // enlaces internos (#ancla) también se deslizan con el mismo motor
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="#"]');
+    if (!a) return;
+    const url = new URL(a.href, location.href);
+    if (url.pathname !== location.pathname || !url.hash || url.hash === '#') return;
+    const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!el) return;
+    e.preventDefault();
+    const off = parseFloat(getComputedStyle(root).scrollPaddingTop) || 90;
+    if (!corriendo) actual = scrollY;
+    destino = Math.max(0, Math.min(max(), el.getBoundingClientRect().top + scrollY - off));
+    history.replaceState(null, '', url.hash);
+    arrancar();
+  });
   addEventListener('scroll', () => { if (!corriendo) actual = destino = scrollY; }, { passive: true });
-  ['keydown', 'mousedown', 'touchstart'].forEach(ev => addEventListener(ev, () => { corriendo = false; destino = actual = scrollY; }, { passive: true }));
+  ['keydown', 'mousedown', 'touchstart'].forEach(ev => addEventListener(ev, e => {
+    if (ev === 'mousedown' && e.target.closest && e.target.closest('a')) return;
+    corriendo = false; destino = actual = scrollY;
+  }, { passive: true }));
+  addEventListener('resize', () => { destino = Math.min(destino, max()); }, { passive: true });
 }
 
 /* ---------- Acordeón de preguntas: uno abierto a la vez ----------
