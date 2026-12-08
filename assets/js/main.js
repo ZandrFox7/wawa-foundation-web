@@ -313,54 +313,55 @@ function contactForm() {
 }
 
 /* ---------- Loader + transición entre páginas ----------
-   - Primera visita de la sesión: loader con el logo (breve).
-   - Páginas siguientes: solo un fundido suave, sin esperar a que carguen todas las imágenes.
-   - Al hacer clic en un enlace interno, la página se desvanece antes de cambiar. */
+   - El loader (logo + barras) aparece en cada página, pero se va apenas el
+     contenido está listo: no espera a que carguen todas las fotos.
+   - Al hacer clic en un enlace interno el mismo loader vuelve a cubrir la
+     pantalla y la página siguiente arranca ya cubierta: no hay salto en blanco. */
 function loader() {
   const root = document.documentElement;
   const l = document.getElementById('loader');
-  const primera = !root.classList.contains('visto');
-  try { sessionStorage.setItem('wawa-visto', '1'); } catch (e) {}
+  if (!l) return;
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let hecho = false;
   const t0 = performance.now();
   const ocultar = () => {
     if (hecho) return; hecho = true;
-    const espera = primera ? Math.max(0, 650 - (performance.now() - t0)) : 0;
-    setTimeout(() => {
-      requestAnimationFrame(() => {
-        document.body.classList.add('is-loaded');
-        if (l) { l.classList.add('is-done'); setTimeout(() => l.remove(), 800); }
-      });
-    }, espera);
+    const espera = Math.max(0, 450 - (performance.now() - t0)); // que se alcance a ver el logo
+    setTimeout(() => requestAnimationFrame(() => {
+      l.classList.add('is-done');
+      document.body.classList.add('is-loaded');
+    }), espera);
   };
-  // basta con el DOM listo y las fuentes (máx. 1.2 s), no hace falta esperar todas las fotos
-  const listo = () => Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, primera ? 1200 : 350))]).then(ocultar);
+  const fuentes = document.fonts ? document.fonts.ready : Promise.resolve();
+  const listo = () => Promise.race([fuentes, new Promise(r => setTimeout(r, 900))]).then(ocultar);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', listo); else listo();
   setTimeout(ocultar, 2500);
 
-  // salida suave al navegar entre páginas del sitio
-  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // salida: el loader vuelve a entrar y luego se cambia de página
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
     if (!a || reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (a.target === '_blank' || a.hasAttribute('download')) return;
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
-    if (url.pathname === location.pathname && url.hash) return; // ancla en la misma página
+    if (url.pathname === location.pathname) return; // misma página o ancla
     e.preventDefault();
-    root.classList.add('is-leaving');
-    setTimeout(() => { location.href = url.href; }, 320);
+    l.classList.add('is-leaving');
+    l.classList.remove('is-done');
+    setTimeout(() => { location.href = url.href; }, 520);
   });
-  // al volver con el botón atrás, quitar el fundido
-  addEventListener('pageshow', e => { if (e.persisted) root.classList.remove('is-leaving'); });
-  // precargar la página al pasar el mouse por un enlace
+  // al volver con "atrás", la página viene de caché: quitar el loader
+  addEventListener('pageshow', e => { if (e.persisted) { l.classList.remove('is-leaving'); l.classList.add('is-done'); } });
+  // precarga la página siguiente al pasar el mouse o tocar un enlace
   const pre = new Set();
-  document.addEventListener('pointerover', e => {
-    const a = e.target.closest('a[href$=".html"]');
+  const precargar = e => {
+    const a = e.target.closest && e.target.closest('a[href$=".html"]');
     if (!a || pre.has(a.href)) return;
     pre.add(a.href);
     const k = document.createElement('link'); k.rel = 'prefetch'; k.href = a.href; document.head.appendChild(k);
-  }, { passive: true });
+  };
+  document.addEventListener('pointerover', precargar, { passive: true });
+  document.addEventListener('touchstart', precargar, { passive: true });
 }
 
 /* ---------- Cursor con palpitación (solo mouse) ---------- */
