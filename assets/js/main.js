@@ -12,7 +12,7 @@ const WAWA = Object.freeze({
   correo: 'wawa.peruong@gmail.com',
   whatsappMsg: '¡Hola Wawa Foundation! Quisiera más información 🎶',
   dominio: 'wawafoundationperu.toca.pe',
-  inscripciones: 'https://acortar.link/Y5hLm5',   // enlace oficial de inscripciones (de beacons.ai/wawafoundation)
+  inscripciones: 'https://docs.google.com/forms/d/e/1FAIpQLScy9DgUTia2OkfOqU6a0IhD6PmPfmTmHAk5NGi8npMIRWJtFA/viewform',   // enlace oficial de inscripciones (de beacons.ai/wawafoundation)
   creditos: { nombre: 'toca.pe', url: 'https://toca.pe' },
   redes: [
     { id: 'facebook',  nombre: 'Facebook',  url: 'https://www.facebook.com/wawafoundation/?locale=es_LA' },
