@@ -2307,3 +2307,11 @@ html.lb-open,html.lb-open body{overflow:hidden}
 [data-cat="danza"]{--cc:var(--ciruela);--ct:#fff}
 .lb [data-cat="danza"],.g-item[data-cat="danza"] .g-cap small{background:var(--ciruela);color:#fff!important}
 .g-item img{object-position:center 35%}
+/* v56: visor de galería, la foto siempre cabe en pantalla */
+.lightbox{height:100vh;height:100dvh;overflow:hidden}
+.lb__top{flex:0 0 auto}.lb__thumbs{flex:0 0 auto}
+.lb__stage{flex:1 1 0!important;min-height:0!important;height:auto!important;overflow:hidden}
+.lb__img{height:100%!important;max-height:100%;min-height:0;display:flex!important;align-items:center;justify-content:center}
+.lb__img img{display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain}
+.mo__item[data-cat="danza"] .mo__cap small{background:var(--ciruela);color:#fff}
+.lb__stage{padding-top:10px!important;padding-bottom:14px!important}
