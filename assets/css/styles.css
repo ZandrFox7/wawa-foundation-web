@@ -2303,3 +2303,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
 
 /* v54: rombo más puntiagudo + cuadrícula y destellos como la referencia */
 .loader::before{background-image:linear-gradient(rgba(255,255,255,.16) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.16) 1.5px,transparent 1.5px)!important;background-size:56px 56px!important;background-position:center!important}
+/* v55: categoría Ballet en galería */
+[data-cat="danza"]{--cc:var(--ciruela);--ct:#fff}
+.lb [data-cat="danza"],.g-item[data-cat="danza"] .g-cap small{background:var(--ciruela);color:#fff!important}
+.g-item img{object-position:center 35%}

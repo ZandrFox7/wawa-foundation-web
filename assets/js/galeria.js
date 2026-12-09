@@ -12,31 +12,41 @@ const MOSTRAR_ESPACIOS = false;
 
 const CATEGORIAS = {
   todas: 'Todas',
+  recitales: 'Conciertos',
+  violin: 'Violín y orquesta',
   clases: 'Clases',
-  kinder: 'Kinder musical',
-  violin: 'Violín',
-  recitales: 'Recitales',
+  danza: 'Ballet',
   comunidad: 'Comunidad'
 };
 
+// Orden editorial: cada bloque de 8 = 1 grande + 4 + 1 ancha + 2
 const FOTOS = [
-  { src: 'assets/img/fotos/concierto-orquesta-1.jpg', titulo: 'Concierto Wawa',            cat: 'recitales', tam: 'wide' },
+  { src: 'assets/img/fotos/g-orquesta-congreso.jpg',      titulo: 'Concierto en el Congreso de la República', cat: 'recitales' },
+  { src: 'assets/img/fotos/g-violin-ninos.jpg',           titulo: 'Concentración en cada nota',  cat: 'violin' },
+  { src: 'assets/img/fotos/g-clase-violin-aula.jpg',      titulo: 'Clase grupal de violín',      cat: 'clases' },
+  { src: 'assets/img/fotos/g-violines-escenario.jpg',     titulo: 'Violines en escena',          cat: 'recitales' },
+  { src: 'assets/img/fotos/g-ballet-escenario.jpg',       titulo: 'Pequeñas bailarinas',         cat: 'danza' },
+  { src: 'assets/img/fotos/g-concierto-ministerio.jpg',   titulo: 'Gran concierto con el Ministerio de Cultura', cat: 'recitales' },
+  { src: 'assets/img/fotos/g-clase-guitarra.jpg',         titulo: 'Clase de guitarra',           cat: 'clases' },
+  { src: 'assets/img/fotos/g-violinista-concentrada.jpg', titulo: 'Sección de violines',         cat: 'violin' },
+
+  { src: 'assets/img/fotos/g-ensayo-orquesta-lila.jpg',   titulo: 'Ensayo general de la orquesta', cat: 'violin' },
+  { src: 'assets/img/fotos/g-entrega-certificados.jpg',   titulo: 'Entrega de certificados',     cat: 'comunidad' },
+  { src: 'assets/img/fotos/g-guitarra-escenario.jpg',     titulo: 'Ensamble de guitarras',       cat: 'recitales' },
+  { src: 'assets/img/fotos/g-violines-de-pie.jpg',        titulo: 'Listos para tocar',           cat: 'violin' },
+  { src: 'assets/img/fotos/g-ensayo-sala.jpg',            titulo: 'Ensayo en nuestra sede',      cat: 'clases' },
+  { src: 'assets/img/fotos/g-equipo-docente.jpg',         titulo: 'Nuestro equipo de profesores', cat: 'comunidad' },
+  { src: 'assets/img/fotos/g-partitura-himno.jpg',        titulo: 'Partituras Wawa',             cat: 'clases' },
+  { src: 'assets/img/fotos/g-firma-convenio.jpg',         titulo: 'Alianzas por la música',      cat: 'comunidad' },
+
+  { src: 'assets/img/fotos/concierto-navidad.jpg',    titulo: 'Melodías de la Infancia',   cat: 'recitales' },
   { src: 'assets/img/fotos/clase-flauta.jpg',         titulo: 'Clase de flauta',           cat: 'clases' },
-  { src: 'assets/img/fotos/artista-invitada.jpg',     titulo: 'Invitada especial',         cat: 'comunidad', tam: 'tall' },
   { src: 'assets/img/fotos/ensayo-violines.jpg',      titulo: 'Ensayo de violines',        cat: 'violin' },
-  { src: 'assets/img/fotos/concierto-navidad.jpg',    titulo: 'Melodías de la Infancia',   cat: 'recitales', tam: 'wide' },
+  { src: 'assets/img/fotos/artista-invitada.jpg',     titulo: 'Invitada especial',         cat: 'comunidad' },
   { src: 'assets/img/fotos/concierto-final.jpg',      titulo: 'Saludo final',              cat: 'recitales' },
+  { src: 'assets/img/fotos/concierto-orquesta-1.jpg', titulo: 'Concierto Wawa',            cat: 'recitales' },
   { src: 'assets/img/fotos/orquesta-navidad.jpg',     titulo: 'Orquesta en Navidad',       cat: 'violin' },
-  { src: 'assets/img/fotos/concierto-orquesta-2.jpg', titulo: 'Orquesta y coro',           cat: 'recitales', tam: 'wide' },
-  // Espacios reservados: reemplaza src por tus fotos
-  { src: '', titulo: 'Wawitas en el kinder',       cat: 'kinder' },
-  { src: '', titulo: 'Juegos de ritmo',            cat: 'kinder' },
-  { src: '', titulo: 'Clase grupal',               cat: 'clases', tam: 'tall' },
-  { src: '', titulo: 'Familias en el recital',     cat: 'comunidad' },
-  { src: '', titulo: 'Arco y postura',             cat: 'violin' },
-  { src: '', titulo: 'Canto y movimiento',         cat: 'kinder' },
-  { src: '', titulo: 'Voluntarios Wawa',           cat: 'comunidad' },
-  { src: '', titulo: 'Lectura musical',            cat: 'clases' }
+  { src: 'assets/img/fotos/concierto-orquesta-2.jpg', titulo: 'Orquesta y coro',           cat: 'recitales' }
 ];
 
 (function () {
@@ -46,7 +56,7 @@ const FOTOS = [
   const contador = document.getElementById('g-count');
   if (!grid) return;
 
-  const POR_PAGINA = 12;
+  const POR_PAGINA = 16;
   const fotos = FOTOS.filter(f => f.src || MOSTRAR_ESPACIOS);
   let cat = 'todas', visibles = POR_PAGINA, lista = [];
 
