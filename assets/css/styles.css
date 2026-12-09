@@ -2315,3 +2315,38 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .lb__img img{display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain}
 .mo__item[data-cat="danza"] .mo__cap small{background:var(--ciruela);color:#fff}
 .lb__stage{padding-top:10px!important;padding-bottom:14px!important}
+/* v57: visor de galería rediseñado (colores del logo, miniaturas contenidas) */
+.lightbox{background:radial-gradient(120% 90% at 50% 0%,#4A1F45 0%,#2B1530 55%,#1C0D1F 100%)!important;backdrop-filter:none}
+.lightbox::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--amarillo) 0 25%,var(--magenta) 25% 50%,var(--naranja) 50% 75%,var(--coral) 75%);z-index:2}
+.lb__top{padding:20px 28px 8px!important}
+.lb__n{justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff!important;font-size:13px!important;font-weight:800;letter-spacing:.8px}
+.lb__cap b{font-size:20px!important;letter-spacing:-.01em}
+.lb__close{background:rgba(255,255,255,.08)!important;border-color:transparent!important}
+.lb__close:hover{background:var(--magenta)!important;color:#fff!important;transform:rotate(90deg)}
+.lb__close{transition:background .4s ease,transform .5s cubic-bezier(.22,1,.36,1)!important}
+.lb__stage{gap:28px!important;padding:12px 32px 16px!important}
+.lb__img img{border-radius:18px!important;box-shadow:0 0 0 6px rgba(255,255,255,.95),0 40px 80px -30px rgba(0,0,0,.85)!important;max-height:calc(100% - 12px)!important;max-width:calc(100% - 12px)!important}
+.lb__side{background:var(--amarillo)!important;border:0!important;color:var(--ciruela)!important;box-shadow:0 12px 30px -10px rgba(251,181,0,.6)}
+.lb__side:hover{background:#fff!important;transform:scale(1.06)}
+.lb__side{transition:background .4s ease,transform .4s cubic-bezier(.22,1,.36,1)!important}
+/* miniaturas: tira centrada que nunca se sale; si no caben, se desliza con fundido en los bordes */
+.lb__thumbs{justify-content:flex-start!important;width:min(1080px,calc(100% - 48px))!important;margin:0 auto 18px!important;padding:12px 14px!important;border-radius:18px;background:rgba(255,255,255,.06);scroll-behavior:smooth;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
+.lb__th:first-child{margin-left:auto}.lb__th:last-child{margin-right:auto}
+.lb__th{width:68px!important;height:48px!important;border-radius:10px!important;opacity:.5!important}
+.lb__th.is-on{opacity:1!important;outline:3px solid var(--amarillo)!important;outline-offset:2px!important;transform:none!important}
+.lb__th:hover{opacity:.85!important}
+@media (max-width:760px){
+  .lb__top{padding:16px 14px 6px!important}
+  .lb__cap b{font-size:16px!important}
+  .lb__stage{padding:8px 10px 12px!important;gap:0!important}
+  .lb__side{position:absolute!important;top:50%;transform:translateY(-50%);z-index:3;width:42px!important;height:42px!important}
+  .lb__side.prev{left:14px}.lb__side.next{right:14px}
+  .lb__side:hover{transform:translateY(-50%)}
+  .lb__img img{box-shadow:0 0 0 4px #fff,0 30px 60px -30px rgba(0,0,0,.85)!important}
+  .lb__thumbs{width:calc(100% - 20px)!important;margin-bottom:12px!important}
+  .lb__th{width:54px!important;height:40px!important}
+}
+.lb__n{white-space:nowrap}
+@media (max-width:760px){.lb__n{padding:6px 10px;font-size:12px!important}.lb__stage{padding:8px 0 12px!important}.lb__img img{max-width:calc(100% - 24px)!important}.lb__side{top:auto!important;bottom:calc(100% - 100%);}}
+@media (max-width:760px){.lb__side{position:static!important;transform:none!important}.lb__stage{flex-wrap:wrap;align-content:center;row-gap:16px!important;column-gap:16px!important}.lb__img{flex:0 0 100%!important;height:auto!important;max-height:calc(100% - 60px)}.lb__img img{max-height:calc(100dvh - 300px)!important}.lb__side.prev{order:2}.lb__side.next{order:3}}
