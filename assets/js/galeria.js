@@ -38,6 +38,7 @@ const FOTOS = [
   { src: 'assets/img/fotos/g-equipo-docente.jpg',         titulo: 'Nuestro equipo de profesores', cat: 'comunidad' },
   { src: 'assets/img/fotos/g-partitura-himno.jpg',        titulo: 'Partituras Wawa',             cat: 'clases' },
   { src: 'assets/img/fotos/g-firma-convenio.jpg',         titulo: 'Alianzas por la música',      cat: 'comunidad' },
+  { src: 'assets/img/fotos/g-dia-del-maestro.jpg',       titulo: 'Feliz Día del Maestro',       cat: 'comunidad' },
 
   { src: 'assets/img/fotos/concierto-navidad.jpg',    titulo: 'Melodías de la Infancia',   cat: 'recitales' },
   { src: 'assets/img/fotos/clase-flauta.jpg',         titulo: 'Clase de flauta',           cat: 'clases' },

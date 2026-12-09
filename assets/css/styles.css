@@ -2350,3 +2350,11 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .lb__n{white-space:nowrap}
 @media (max-width:760px){.lb__n{padding:6px 10px;font-size:12px!important}.lb__stage{padding:8px 0 12px!important}.lb__img img{max-width:calc(100% - 24px)!important}.lb__side{top:auto!important;bottom:calc(100% - 100%);}}
 @media (max-width:760px){.lb__side{position:static!important;transform:none!important}.lb__stage{flex-wrap:wrap;align-content:center;row-gap:16px!important;column-gap:16px!important}.lb__img{flex:0 0 100%!important;height:auto!important;max-height:calc(100% - 60px)}.lb__img img{max-height:calc(100dvh - 300px)!important}.lb__side.prev{order:2}.lb__side.next{order:3}}
+/* v58: galería móvil más limpia */
+.g-cap small{white-space:nowrap}
+@media (max-width:600px){
+  .g-item:not(.big):not(.wide) .g-cap small{display:none!important}
+  .g-item:not(.big):not(.wide) .g-cap{padding:10px 12px!important}
+  .g-item:not(.big):not(.wide) .g-cap b{font-size:13px!important;line-height:1.25}
+  .g-item .g-cap small{font-size:10px!important}
+}
